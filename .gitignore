@@ -1,0 +1,19 @@
+# CubeIDE 编译产物
+**/Debug/
+**/Release/
+*.o
+*.d
+*.a
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.su
+*.tx
+*.launch
+**/.settings/
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.bak

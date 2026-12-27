@@ -1,0 +1,21 @@
+/*
+ * lcd_task.h
+ *
+ *  Created on: Nov 14, 2026
+ *      Author: Rain
+ */
+
+#ifndef TASK_LCD_TASK_H_
+#define TASK_LCD_TASK_H_
+
+#include "event_groups.h"
+
+#define DMM_LABEL_REPAINT_BIT  ((EventBits_t)(0x01 << 0)) //事件组倒数第一位：数字万用表标签
+#define PWR_LABEL_REPAINT_BIT  ((EventBits_t)(0x01 << 1)) //事件组倒数第二位：外供电电压面板
+
+#define ALL_REPAINT_BITS (DMM_LABEL_REPAINT_BIT|PWR_LABEL_REPAINT_BIT)
+
+void LCDTask_Init(void);
+void vLCDTask(void *pvParameters);
+
+#endif /* TASK_LCD_TASK_H_ */
