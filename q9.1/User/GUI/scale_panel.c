@@ -25,7 +25,7 @@ static const float yScaleList[]={1.0e-3f,2.0e-3f,5.0e-3f,10.0e-3f,20.0e-3f,50.0e
 //列表的长度
 static const int yScaleListLen=sizeof(yScaleList)/sizeof(float);
 //当前挡位在列表中的位置
-static int yScaleIndex=5;
+static int yScaleIndex=8;
 
 //
 //@作用：用于缩放面板的绘制

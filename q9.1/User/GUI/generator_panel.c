@@ -8,6 +8,7 @@
 #include "FreeRTOS.h"
 #include "event_groups.h"
 #include "lcd_task.h"
+#include "waveform_generator.h"
 
 static int shape=0;//设置波形的变量，0-OFF,1-SIN,2-Triangle,3-Square
 static int cursorPos=-1;//光标选择变量，<0-没有被选中，0-第一个参数，1-第二个参数
@@ -129,6 +130,8 @@ void GeneratorPanel_Adjust(int Direction)
 	if(cursorPos==0)//选中参数1，调整波形的形状
 	{
 		shape=(shape-Direction+4)%4;
+
+		WaveformGenerator_Reload(shape, freq);//重新加载波形
 	}
 	else if(cursorPos==1)//选中参数2，调整波形的频率
 	{
@@ -149,6 +152,8 @@ void GeneratorPanel_Adjust(int Direction)
 		i=(i+Direction+len)%len;
 
 		freq=freqList[i];
+
+		WaveformGenerator_Reload(shape, freq);//重新加载波形
 
 	}
 

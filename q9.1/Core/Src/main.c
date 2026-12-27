@@ -84,19 +84,15 @@ static void MX_TIM5_Init(void);
 /* USER CODE BEGIN 0 */
 static void vLED1Task(void *pvParameters)
 {
-	TickType_t xPreviousWakeTime=xTaskGetTickCount();
+
 	for(;;)
 	{
-//		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
-//		vTaskDelay(pdMS_TO_TICKS(200));
-//		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
-//		vTaskDelay(pdMS_TO_TICKS(200));
+		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+		vTaskDelay(pdMS_TO_TICKS(200));
+		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+		vTaskDelay(pdMS_TO_TICKS(200));
 
 
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
-		vTaskDelayUntil(&xPreviousWakeTime,pdMS_TO_TICKS(10));
-		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
-		vTaskDelayUntil(&xPreviousWakeTime,pdMS_TO_TICKS(10));
 	}
 }
 /* USER CODE END 0 */
