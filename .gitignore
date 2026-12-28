@@ -4,6 +4,7 @@
 *.o
 *.d
 *.a
+!*/Drivers/lcd.a
 *.elf
 *.hex
 *.bin
