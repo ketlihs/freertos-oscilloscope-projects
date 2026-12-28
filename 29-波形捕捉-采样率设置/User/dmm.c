@@ -71,7 +71,10 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* hadc)
 		DMMData_t data;
 		BaseType_t xHigherPriorityTaskWoken=pdFALSE;//初始化必须是 pdFALSE
 		//内部adc供电
-		float Vdda=4095.0f/HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_2);
+		//VDDA = VREFINT × 4095 / 码值：F1 没有出厂校准寄存器，按手册典型值 1.20V 反推
+		uint16_t rawVrefint=HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_2);//VREFINT 通道原始码值
+		if(rawVrefint==0) rawVrefint=1;//除零保护，读数异常时给 1
+		float Vdda=1.20f*4095.0f/rawVrefint;
 
 		//计算ADC_IN9的电压
 		float Vdmm=HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_1)/4095.0f*Vdda;
